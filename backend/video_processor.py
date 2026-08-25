@@ -17,9 +17,13 @@ class VideoProcessor:
         output_path = os.path.join(self.upload_folder, f"{job_id}.mp4")
         
         try:
+            # Find yt-dlp - check in venv first, then system
+            import shutil
+            yt_dlp_path = shutil.which('yt-dlp') or os.path.join(os.path.dirname(__file__), 'venv', 'bin', 'yt-dlp')
+            
             # Use yt-dlp to download video
             cmd = [
-                'yt-dlp',
+                yt_dlp_path,
                 '-f', 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best',
                 '--merge-output-format', 'mp4',
                 '-o', output_path,
