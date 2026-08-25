@@ -1,6 +1,6 @@
-# 🎬 Video Deconstruction Tool
+# 🎬 brennan.fit - Video Deconstruction Tool
 
-A powerful web application that analyzes videos from YouTube, TikTok, Instagram, and direct uploads to break them down into individual shots with synchronized transcripts.
+A powerful web application that analyzes videos from YouTube, TikTok, Instagram, and direct uploads to break them down into individual shots with synchronized transcripts. Perfect for fitness content creators who want to deconstruct and recreate viral workout videos!
 
 ## ✨ Features
 
