@@ -1,0 +1,266 @@
+# 🎬 Video Deconstruction Tool
+
+A powerful web application that analyzes videos from YouTube, TikTok, Instagram, and direct uploads to break them down into individual shots with synchronized transcripts.
+
+## ✨ Features
+
+- **Multi-Platform Support**: Download and analyze videos from:
+  - YouTube
+  - TikTok
+  - Instagram
+  - Direct video file uploads
+
+- **Shot Detection**: Automatically detects scene changes and breaks videos into individual shots
+- **Speech Transcription**: Uses OpenAI Whisper to transcribe audio with timestamps
+- **Thumbnail Generation**: Creates preview images for each detected shot
+- **Export Options**: Export analysis as JSON or formatted text scripts
+- **Modern UI**: Beautiful, responsive interface with real-time progress tracking
+
+## 🏗️ Architecture
+
+### Backend (Python Flask)
+- Video downloading via `yt-dlp`
+- Shot detection using OpenCV
+- Audio transcription with Whisper AI
+- RESTful API for video processing
+
+### Frontend (React)
+- Modern React with Vite
+- Drag-and-drop file upload
+- URL input for social media videos
+- Interactive shot timeline
+- Transcript viewer with timestamps
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Python 3.8+
+- Node.js 16+
+- FFmpeg (required by Whisper and yt-dlp)
+
+### Installation
+
+#### 1. Backend Setup
+
+```bash
+cd backend
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Install FFmpeg (if not already installed)
+# Ubuntu/Debian:
+sudo apt update && sudo apt install ffmpeg
+
+# macOS:
+brew install ffmpeg
+
+# Windows: Download from https://ffmpeg.org/download.html
+```
+
+#### 2. Frontend Setup
+
+```bash
+cd frontend
+
+# Install dependencies
+npm install
+```
+
+### Running the Application
+
+#### Terminal 1 - Start Backend Server
+
+```bash
+cd backend
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+python app.py
+```
+
+Backend will run on `http://localhost:5000`
+
+#### Terminal 2 - Start Frontend Development Server
+
+```bash
+cd frontend
+npm run dev
+```
+
+Frontend will run on `http://localhost:3000`
+
+Open your browser and navigate to `http://localhost:3000`
+
+## 📖 Usage
+
+### Analyze a Video from URL
+
+1. Paste a YouTube, TikTok, or Instagram URL into the input field
+2. Click "Analyze Video"
+3. Wait for processing (may take a few minutes depending on video length)
+4. View the breakdown of shots and transcript
+
+### Upload a Video File
+
+1. Drag and drop a video file onto the upload area, or click to browse
+2. The video will be automatically processed
+3. View results once analysis is complete
+
+### Export Results
+
+- **Export JSON**: Download complete analysis data in JSON format
+- **Export Script**: Download a formatted text file with shots and transcript
+
+## 🐳 Docker Deployment (Optional)
+
+```bash
+# Build and run with Docker Compose
+docker-compose up --build
+```
+
+Access the app at `http://localhost:3000`
+
+## 📁 Project Structure
+
+```
+.
+├── backend/
+│   ├── app.py              # Flask API server
+│   ├── video_processor.py  # Video analysis logic
+│   ├── requirements.txt    # Python dependencies
+│   ├── uploads/            # Downloaded/uploaded videos
+│   └── results/            # Analysis results and thumbnails
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx         # Main application component
+│   │   ├── components/
+│   │   │   ├── VideoInput.jsx     # URL/upload interface
+│   │   │   └── VideoAnalysis.jsx  # Results display
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
+└── README.md
+```
+
+## 🔧 API Endpoints
+
+### `POST /api/process-url`
+Process a video from URL
+
+**Request Body:**
+```json
+{
+  "url": "https://youtube.com/watch?v=..."
+}
+```
+
+**Response:**
+```json
+{
+  "job_id": "uuid",
+  "result": {
+    "shots": [...],
+    "transcript": {...},
+    "video_metadata": {...}
+  }
+}
+```
+
+### `POST /api/process-upload`
+Process an uploaded video file
+
+**Request:** `multipart/form-data` with video file
+
+**Response:** Same as `process-url`
+
+### `GET /api/results/<job_id>`
+Get analysis results for a job
+
+### `GET /api/thumbnail/<job_id>/<shot_index>`
+Get thumbnail image for a specific shot
+
+## 🎯 How It Works
+
+1. **Video Acquisition**: Videos are downloaded via `yt-dlp` or uploaded directly
+2. **Shot Detection**: OpenCV analyzes frame-by-frame differences to detect scene changes
+3. **Transcription**: Whisper AI transcribes audio with precise timestamps
+4. **Thumbnail Extraction**: Key frames are extracted for each shot
+5. **Synchronization**: Transcript segments are matched to corresponding shots
+6. **Results Delivery**: Complete analysis is returned to the frontend
+
+## ⚙️ Configuration
+
+### Adjust Shot Detection Sensitivity
+
+In `backend/video_processor.py`, modify the threshold parameter:
+
+```python
+def detect_shots(self, video_path: str, threshold: float = 30.0):
+    # Lower threshold = more sensitive (more shots detected)
+    # Higher threshold = less sensitive (fewer shots detected)
+```
+
+### Change Whisper Model
+
+In `backend/video_processor.py`, change the model size:
+
+```python
+self.whisper_model = whisper.load_model("base")
+# Options: tiny, base, small, medium, large
+# Larger models are more accurate but slower
+```
+
+## 🛠️ Troubleshooting
+
+### FFmpeg not found
+```bash
+# Install FFmpeg
+sudo apt install ffmpeg  # Ubuntu/Debian
+brew install ffmpeg      # macOS
+```
+
+### yt-dlp download fails
+- Check that the video URL is publicly accessible
+- Some platforms may require authentication
+- Try updating yt-dlp: `pip install -U yt-dlp`
+
+### Whisper model download slow
+- First run downloads the Whisper model (~150MB for base model)
+- Model is cached for subsequent uses
+
+### CORS errors
+- Ensure backend is running on port 5000
+- Frontend proxy is configured in `vite.config.js`
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to:
+- Report bugs
+- Suggest new features
+- Submit pull requests
+
+## 📝 License
+
+MIT License - feel free to use this project for personal or commercial purposes.
+
+## 🌟 Acknowledgments
+
+- [yt-dlp](https://github.com/yt-dlp/yt-dlp) - Video downloading
+- [OpenCV](https://opencv.org/) - Computer vision and shot detection
+- [OpenAI Whisper](https://github.com/openai/whisper) - Speech recognition
+- [React](https://react.dev/) - Frontend framework
+- [Flask](https://flask.palletsprojects.com/) - Backend API
+
+## 📧 Support
+
+For issues or questions, please open an issue on GitHub or contact the maintainers.
+
+---
+
+**Happy Video Deconstructing! 🎥✂️📝**
