@@ -2,6 +2,27 @@ import React, { useState, useRef } from 'react'
 import axios from 'axios'
 import './VideoInput.css'
 
+async function pollJob(jobId) {
+  const started = Date.now()
+  const timeoutMs = 15 * 60 * 1000
+
+  while (Date.now() - started < timeoutMs) {
+    const response = await axios.get(`/api/jobs/${jobId}`)
+    const job = response.data
+
+    if (job.status === 'done' && job.result) {
+      return job.result
+    }
+    if (job.status === 'error') {
+      throw new Error(job.error || 'Video processing failed')
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 2000))
+  }
+
+  throw new Error('Processing timed out. Try a shorter video.')
+}
+
 function VideoInput({ onAnalysisComplete, onAnalysisStart, onError }) {
   const [url, setUrl] = useState('')
   const [dragActive, setDragActive] = useState(false)
@@ -9,7 +30,7 @@ function VideoInput({ onAnalysisComplete, onAnalysisStart, onError }) {
 
   const handleUrlSubmit = async (e) => {
     e.preventDefault()
-    
+
     if (!url.trim()) {
       onError('Please enter a valid URL')
       return
@@ -17,10 +38,11 @@ function VideoInput({ onAnalysisComplete, onAnalysisStart, onError }) {
 
     try {
       onAnalysisStart()
-      
+
       const response = await axios.post('/api/process-url', { url })
-      
-      onAnalysisComplete(response.data.result)
+      const result = await pollJob(response.data.job_id)
+
+      onAnalysisComplete(result)
     } catch (error) {
       onError(error.response?.data?.error || error.message || 'Failed to process video')
     }
@@ -34,14 +56,15 @@ function VideoInput({ onAnalysisComplete, onAnalysisStart, onError }) {
 
     try {
       onAnalysisStart()
-      
+
       const response = await axios.post('/api/process-upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
       })
-      
-      onAnalysisComplete(response.data.result)
+      const result = await pollJob(response.data.job_id)
+
+      onAnalysisComplete(result)
     } catch (error) {
       onError(error.response?.data?.error || error.message || 'Failed to process video')
     }

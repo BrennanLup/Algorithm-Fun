@@ -2,6 +2,20 @@
 
 A powerful web application that analyzes videos from YouTube, TikTok, Instagram, and direct uploads to break them down into individual shots with synchronized transcripts. Perfect for fitness content creators who want to deconstruct and recreate viral workout videos!
 
+## ☁️ Deploy to Railway (live URL)
+
+The app is configured as one Railway service that builds the React UI and serves it from Flask.
+
+1. Open [https://railway.app/new](https://railway.app/new) and sign in with GitHub.
+2. Choose **Deploy from GitHub repo** → `BrennanLup/Algorithm-Fun`.
+3. Use branch `cursor/video-deconstruction-app-a398` (or `main` after merge).
+4. Railway uses the root `Dockerfile` + `railway.toml`.
+5. After deploy, click **Generate domain** under the service networking settings.
+
+You will get a public URL like `https://<service>.up.railway.app`.
+
+Give the service **at least 2 GB RAM** so Whisper can transcribe. Full notes: [RAILWAY.md](./RAILWAY.md).
+
 ## ✨ Features
 
 - **Multi-Platform Support**: Download and analyze videos from:
