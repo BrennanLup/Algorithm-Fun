@@ -6,8 +6,8 @@ This app is set up as a **single Railway service**: Flask serves the React UI an
 
 1. Open [https://railway.app/new](https://railway.app/new) and sign in with GitHub.
 2. Choose **Deploy from GitHub repo**.
-3. Select `BrennanLup/Algorithm-Fun`.
-4. Set the service to use the `cursor/video-deconstruction-app-a398` branch (or `main` after merge).
+3. Select `BrennanLup/brennan.fit`.
+4. Use the `main` branch.
 5. Railway will use the root `Dockerfile` and `railway.toml`.
 6. After the first deploy succeeds, open the public URL from **Settings → Networking → Generate domain**.
 

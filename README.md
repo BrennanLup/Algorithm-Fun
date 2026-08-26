@@ -7,8 +7,8 @@ A powerful web application that analyzes videos from YouTube, TikTok, Instagram,
 The app is configured as one Railway service that builds the React UI and serves it from Flask.
 
 1. Open [https://railway.app/new](https://railway.app/new) and sign in with GitHub.
-2. Choose **Deploy from GitHub repo** → `BrennanLup/Algorithm-Fun`.
-3. Use branch `cursor/video-deconstruction-app-a398` (or `main` after merge).
+2. Choose **Deploy from GitHub repo** → `BrennanLup/brennan.fit`.
+3. Use the `main` branch once the app has been pushed to that repo.
 4. Railway uses the root `Dockerfile` + `railway.toml`.
 5. After deploy, click **Generate domain** under the service networking settings.
 
